@@ -10,7 +10,8 @@ This application is a simple chat interface that connects to OpenAI's API. It ha
 
 Currently, it has access to two tools:
 - **`getLocation`**: Fetches the user's current city/region using the ipapi.co service.
-- **`getCurrentWeather`**: Fetches the weather for any specified city using the OpenWeatherMap API proxy.
+- **`getCurrentWeather`**: Fetches the weather for any specified city using the 
+                        OpenWeatherMap API proxy.
 
 ---
 

@@ -1,11 +1,9 @@
 export async function getCurrentWeather({ location }) {
     try {
-        const weatherUrl = new URL("https://apis.scrimba.com/openweathermap/data/2.5/weather")
-        weatherUrl.searchParams.append("q", location)
-        weatherUrl.searchParams.append("units", "imperial")
-        const res = await fetch(weatherUrl)
-        const data = await res.json()
-        return JSON.stringify(data)
+        const response = await fetch(`https://wttr.in/${encodeURIComponent(location)}?format=j1`)
+        const data = await response.json()
+        const currentCondition = data.current_condition?.[0] || {}
+        return JSON.stringify(currentCondition)
     } catch(err) {
         console.error(err.message)
     }
