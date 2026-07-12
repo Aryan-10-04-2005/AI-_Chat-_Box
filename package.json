@@ -1,0 +1,14 @@
+{
+  "name": "ai-chat-box",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite"
+  },
+  "dependencies": {
+    "openai": "^4.80.0"
+  },
+  "devDependencies": {
+    "vite": "^5.4.11"
+  }
+}
