@@ -1,22 +1,21 @@
-export async function getCurrentWeather({ location }) {
-    try {
-        const response = await fetch(`https://wttr.in/${encodeURIComponent(location)}?format=j1`)
-        const data = await response.json()
-        const currentCondition = data.current_condition?.[0] || {}
-        return JSON.stringify(currentCondition)
-    } catch(err) {
-        console.error(err.message)
+async function fetchJson(url) {
+    const response = await fetch(url)
+    if (!response.ok) {
+        throw new Error(`Request failed with status ${response.status}`)
     }
+
+    return response.json()
+}
+
+export async function getCurrentWeather({ location }) {
+    const data = await fetchJson(`https://wttr.in/${encodeURIComponent(location)}?format=j1`)
+    const currentCondition = data.current_condition?.[0] || {}
+    return JSON.stringify(currentCondition)
 }
 
 export async function getLocation() {
-    try {
-        const response = await fetch('https://ipapi.co/json/')
-        const text = await response.json()
-        return JSON.stringify(text)
-    } catch (err) {
-        console.error(err.message)
-    }
+    const data = await fetchJson("https://ipapi.co/json/")
+    return JSON.stringify(data)
 }
 
 export const functions = [

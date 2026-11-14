@@ -1,9 +1,11 @@
 import OpenAI from "openai"
-import { getCurrentWeather, getLocation, functions } from "./tools"
+import { functions } from "./tools"
 import { renderNewMessage } from "./dom"
 
+const apiKey = process.env.OPENAI_API_KEY
+
 export const openai = new OpenAI({
-    apiKey: process.env.OPENAI_API_KEY,
+    apiKey,
     dangerouslyAllowBrowser: true
 })
 
@@ -22,14 +24,18 @@ giving basic, generic answers.
     },
 ]
 
+function showAssistantMessage(content) {
+    renderNewMessage(content, "assistant")
+    messages.push({ role: "assistant", content })
+}
+
 async function agent(query) {
     messages.push({ role: "user", content: query })
     renderNewMessage(query, "user")
 
-    if (!process.env.OPENAI_API_KEY) {
+    if (!apiKey) {
         const warningMessage = "It looks like your OpenAI API key is missing. Please configure the OPENAI_API_KEY environment variable in a .env file to chat with the agent."
-        renderNewMessage(warningMessage, "assistant")
-        messages.push({ role: "assistant", content: warningMessage })
+        showAssistantMessage(warningMessage)
         return
     }
 
@@ -51,8 +57,7 @@ async function agent(query) {
     } catch (err) {
         console.error("Error communicating with AI agent:", err)
         const errorMessage = `Something went wrong: ${err.message || "Unknown error"}`
-        renderNewMessage(errorMessage, "assistant")
-        messages.push({ role: "assistant", content: errorMessage })
+        showAssistantMessage(errorMessage)
     }
 }
 

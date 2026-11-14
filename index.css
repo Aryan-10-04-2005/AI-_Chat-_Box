@@ -44,24 +44,23 @@ article.user-message, article.ai-message {
     max-width: 70%;
 }
 
-article.user-message::before {
+article.user-message::before,
+article.ai-message::before {
     content: '';
     position: absolute;
     bottom: -10px;
-    right: 0px;
     border-width: 10px;
     border-style: solid;
+}
+
+article.user-message::before {
+    right: 0px;
     border-color: transparent #075985 transparent transparent;
 }
 
 /* Triangle on the upper-left corner for the AI message */
 article.ai-message::before {
-    content: '';
-    position: absolute;
-    bottom: -10px; /* Adjusts the position to be just above the bubble */
-    left: 0px; /* Position the tail from the left edge */
-    border-width: 10px;
-    border-style: solid;
+    left: 0px;
     border-color: transparent transparent transparent #4B5563;
 }
 

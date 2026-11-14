@@ -6,12 +6,11 @@ export function renderNewMessage(text, role) {
     newParagraph.textContent = text
     newArticle.append(newParagraph)
     conversationContainer.append(newArticle)
-    scrollToBottom()
+    scrollToBottom(conversationContainer)
 }
 
-function scrollToBottom() {
+function scrollToBottom(conversation) {
     requestAnimationFrame(() => {
-        const conversation = document.getElementById("conversation")
         if (conversation) {
             conversation.scrollTo({
                 top: conversation.scrollHeight,
