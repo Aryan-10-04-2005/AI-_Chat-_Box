@@ -11,11 +11,9 @@ export function renderNewMessage(text, role) {
 
 function scrollToBottom(conversation) {
     requestAnimationFrame(() => {
-        if (conversation) {
-            conversation.scrollTo({
-                top: conversation.scrollHeight,
-                behavior: "smooth"
-            })
-        }
+        conversation.scrollTo({
+            top: conversation.scrollHeight,
+            behavior: "smooth"
+        })
     });
 }
